@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
 **Apps**
 - **Weather** (`apps/weather`, `de.jochem.weather`): current conditions and a five-day forecast from Open-Meteo (no API key). Place from `weather.conf` in the app's data directory (`place=`, `lat=`, `lon=`) or `WEATHER_PLACE`, `WEATHER_LAT`, `WEATHER_LON`; default Amsterdam. `apps/weather/package.sh [binary]` builds the `.kpkg`; `weather --demo`, `--screenshot` and `--icon` need no network.
