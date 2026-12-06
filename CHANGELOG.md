@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+**Apps**
+- **Weather** (`apps/weather`, `de.jochem.weather`): current conditions and a five-day forecast from Open-Meteo (no API key). Place from `weather.conf` in the app's data directory (`place=`, `lat=`, `lon=`) or `WEATHER_PLACE`, `WEATHER_LAT`, `WEATHER_LON`; default Amsterdam. `apps/weather/package.sh [binary]` builds the `.kpkg`; `weather --demo`, `--screenshot` and `--icon` need no network.
+- `kiosk-kit` gains `offscreen::Offscreen` (moved out of kiosk-ui) and `widgets::app_tile`.
+- `KIOSK_HOSTNAME` replaces the host name kiosk-ui shows, for screenshots.
+
+**Look**
+- Redrawn system icons: soft two-tone fills under rounded strokes, plus new Cloud, Play, Camera and Sparkle glyphs.
+- Apps without an icon get a glossy generated tile (gradient, gloss, shadow and a glyph chosen from the app's name) instead of a flat letter square. The store catalog uses it too.
+
 **Development**
 - `tools/emulate.sh` runs kiosk-ui and the real `kioskd` in a desktop window, at 800×480 (the 5" panel) or any size (`tools/emulate.sh 1280x720`). Only `wpa_cli` is replaced, by `tools/emulator/wpa_cli` with made-up networks. Admin PIN `1234`; the password `wrongwrong` is refused.
 - `KIOSK_WINDOW=WxH` sets the size of the desktop window, and `KIOSKD_WIFI_TIMEOUT` the seconds `kioskd` waits for a Wi-Fi connection (default 25).

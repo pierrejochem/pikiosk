@@ -14,6 +14,8 @@ pub mod widgets;
 pub mod gfx;
 #[cfg(target_os = "linux")]
 pub mod kms;
+#[cfg(target_os = "linux")]
+pub mod offscreen;
 
 pub use calibrate::TouchRequest;
 pub use layout::Lay;

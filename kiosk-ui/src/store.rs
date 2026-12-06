@@ -245,13 +245,6 @@ impl Grid {
     }
 }
 
-fn tile_color(id: &str) -> Color32 {
-    const COLORS: [(u8, u8, u8); 6] = [(242, 169, 59), (47, 163, 107), (214, 69, 127), (90, 95, 224), (28, 154, 160), (138, 79, 216)];
-    let h = id.bytes().fold(7u32, |h, b| h.wrapping_mul(31).wrapping_add(b as u32));
-    let (r, g, b) = COLORS[h as usize % COLORS.len()];
-    Color32::from_rgb(r, g, b)
-}
-
 fn dashed_outline(p: &egui::Painter, r: Rect, radius: f32, color: Color32) {
     let _ = radius;
     let pts = [r.left_top(), r.right_top(), r.right_bottom(), r.left_bottom(), r.left_top()];
@@ -737,13 +730,7 @@ impl Store {
     }
 }
 
-/// A coloured tile with the app's first letter, for apps without an icon.
-pub(crate) fn initial_tile(p: &egui::Painter, sc: Sc, ib: Rect, id: &str, name: &str) {
-    let side = ib.height();
-    p.rect_filled(ib, CornerRadius::same((side * 0.27) as u8), sc.fade(tile_color(id)));
-    let initial = name.chars().next().unwrap_or('?').to_uppercase().to_string();
-    text(p, ib.center(), Align2::CENTER_CENTER, &initial, side * 0.5, sc.white(1.0));
-}
+pub(crate) use kiosk_kit::widgets::app_tile as initial_tile;
 
 fn load_icon(ctx: &egui::Context, app: &InstalledApp) -> Option<TextureHandle> {
     let path = app.icon.as_ref()?;

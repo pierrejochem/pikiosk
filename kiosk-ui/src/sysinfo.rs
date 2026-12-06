@@ -81,7 +81,11 @@ fn read(path: &str) -> Option<String> {
     fs::read_to_string(path).ok()
 }
 
+/// `KIOSK_HOSTNAME` replaces the real name, so screenshots do not show the dev machine's.
 pub fn hostname() -> String {
+    if let Some(n) = std::env::var_os("KIOSK_HOSTNAME").and_then(|n| n.into_string().ok()).filter(|n| !n.is_empty()) {
+        return n;
+    }
     let mut buf = [0u8; 256];
     let rc = unsafe { libc::gethostname(buf.as_mut_ptr().cast(), buf.len()) };
     if rc == 0 {

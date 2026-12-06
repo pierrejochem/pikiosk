@@ -191,6 +191,8 @@ tools/emulator/wpa_cli     a stand-in wpa_cli with made-up networks, for the emu
 
 ## Apps and the app store
 
+**Weather** (`apps/weather`) is a first app built on kiosk-kit: current conditions and a five-day forecast from Open-Meteo, no API key (`docs/weather.png`). Set the place in `weather.conf` in the app's data directory (`place=Utrecht`, `lat=52.09`, `lon=5.12`). Build the package with `apps/weather/package.sh`; try it on a desktop with `cargo run -p kiosk-weather --features desktop -- --window`.
+
 ![The Apps page: installed apps as glass tiles and the Store tile](docs/kiosk-ui-apps.png)
 
 Apps are packages (`.kpkg`) built on [`kiosk-kit`](kiosk-kit/), the crate kiosk-ui itself uses for the
