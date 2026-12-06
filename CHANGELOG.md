@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+**Apps**
+- The `apps/weather` crate that 0.4.0 shipped is removed: the Weather app lives in `pikiosk-apps` (`de.jochem.weather`). The screenshots show that app.
+
 ## 0.4.0
 
 **Apps**

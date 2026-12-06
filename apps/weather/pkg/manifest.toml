@@ -1,8 +1,0 @@
-id = "de.jochem.weather"
-version = "1.0.0"
-name = "Weather"
-category = "Info"
-entry = "bin/weather"
-icon = "assets/icon.png"
-min_os = "0.3.0"
-permissions = ["network"]
