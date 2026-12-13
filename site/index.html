@@ -72,7 +72,7 @@
     </div>
   </div>
   <figure class="glass shot">
-    <img src="img/kiosk-ui-home.png" fetchpriority="high" width="800" height="480" alt="kiosk-ui home screen on a Raspberry Pi 3B with a Waveshare 5 inch touchscreen: clock, network, uptime, CPU temperature and memory tiles">
+    <img src="img/kiosk-ui-home.webp" fetchpriority="high" width="800" height="480" alt="kiosk-ui home screen on a Raspberry Pi 3B with a Waveshare 5 inch touchscreen: clock, network, uptime, CPU temperature and memory tiles">
     <figcaption>The home page on a Pi 3B with a Waveshare 5″ 800×480 panel.</figcaption>
   </figure>
 </div>
@@ -112,17 +112,17 @@
     <p class="lead">Switch with the floating tab bar, a horizontal swipe or the arrow keys. A compact layout is drawn for 800×480, a roomier one from 1280×720.</p>
   </div>
   <div class="gallery" tabindex="0" aria-label="Screenshots, scroll sideways">
-    <figure class="glass shot"><img loading="lazy" src="img/kiosk-ui-home.png" width="800" height="480" alt="kiosk-ui home page with clock, network address, uptime, CPU temperature and memory"><figcaption><b>Home.</b> Clock, date, network address, uptime, CPU temperature, memory.</figcaption></figure>
-    <figure class="glass shot"><img loading="lazy" src="img/kiosk-ui-apps.png" width="800" height="480" alt="Apps page with app tiles and the Store tile"><figcaption><b>Apps.</b> Installed apps as tiles, and the Store.</figcaption></figure>
-    <figure class="glass shot"><img loading="lazy" src="img/kiosk-ui-network.png" width="800" height="480" alt="Settings, Network section, with this device and the WiFi networks in range"><figcaption><b>Settings › Network.</b> This device, and the WiFi networks in range. Tap one to join it.</figcaption></figure>
-    <figure class="glass shot"><img loading="lazy" src="img/kiosk-ui-keyboard.png" width="800" height="480" alt="On-screen keyboard for the WiFi password"><figcaption><b>On-screen keyboard.</b> Type the password; joining needs the admin PIN.</figcaption></figure>
-    <figure class="glass shot"><img loading="lazy" src="img/kiosk-ui-display.png" width="800" height="480" alt="Settings, Display section, with frost and refraction sliders and wallpaper themes"><figcaption><b>Settings › Display.</b> Frost and refraction, wallpaper themes, animated wallpaper.</figcaption></figure>
-    <figure class="glass shot"><img loading="lazy" src="img/kiosk-ui-touch.png" width="800" height="480" alt="Settings, Touch section, with touch calibration"><figcaption><b>Settings › Touch.</b> On-device touch calibration. System has the frame rate overlay and restart.</figcaption></figure>
-    <figure class="glass shot"><img loading="lazy" src="img/kiosk-ui-photo.png" width="800" height="480" alt="Glass over a photo wallpaper"><figcaption><b>Your own wallpaper.</b> Copy <code>wallpaper.jpg</code> to the boot partition.</figcaption></figure>
-    <figure class="glass shot"><img loading="lazy" src="img/kiosk-ui-1280x720.png" width="1280" height="720" alt="The layout at 1280 by 720"><figcaption><b>1280×720.</b> The roomier layout.</figcaption></figure>
+    <figure class="glass shot"><img loading="lazy" src="img/kiosk-ui-home.webp" width="800" height="480" alt="kiosk-ui home page with clock, network address, uptime, CPU temperature and memory"><figcaption><b>Home.</b> Clock, date, network address, uptime, CPU temperature, memory.</figcaption></figure>
+    <figure class="glass shot"><img loading="lazy" src="img/kiosk-ui-apps.webp" width="800" height="480" alt="Apps page with app tiles and the Store tile"><figcaption><b>Apps.</b> Installed apps as tiles, and the Store.</figcaption></figure>
+    <figure class="glass shot"><img loading="lazy" src="img/kiosk-ui-network.webp" width="800" height="480" alt="Settings, Network section, with this device and the WiFi networks in range"><figcaption><b>Settings › Network.</b> This device, and the WiFi networks in range. Tap one to join it.</figcaption></figure>
+    <figure class="glass shot"><img loading="lazy" src="img/kiosk-ui-keyboard.webp" width="800" height="480" alt="On-screen keyboard for the WiFi password"><figcaption><b>On-screen keyboard.</b> Type the password; joining needs the admin PIN.</figcaption></figure>
+    <figure class="glass shot"><img loading="lazy" src="img/kiosk-ui-display.webp" width="800" height="480" alt="Settings, Display section, with frost and refraction sliders and wallpaper themes"><figcaption><b>Settings › Display.</b> Frost and refraction, wallpaper themes, animated wallpaper.</figcaption></figure>
+    <figure class="glass shot"><img loading="lazy" src="img/kiosk-ui-touch.webp" width="800" height="480" alt="Settings, Touch section, with touch calibration"><figcaption><b>Settings › Touch.</b> On-device touch calibration. System has the frame rate overlay and restart.</figcaption></figure>
+    <figure class="glass shot"><img loading="lazy" src="img/kiosk-ui-photo.webp" width="800" height="480" alt="Glass over a photo wallpaper"><figcaption><b>Your own wallpaper.</b> Copy <code>wallpaper.jpg</code> to the boot partition.</figcaption></figure>
+    <figure class="glass shot"><img loading="lazy" src="img/kiosk-ui-1280x720.webp" width="1280" height="720" alt="The layout at 1280 by 720"><figcaption><b>1280×720.</b> The roomier layout.</figcaption></figure>
   </div>
   <div class="grid g2" style="margin-top:8px">
-    <div class="glass card"><h3>Touch calibration that cannot lock you out</h3><p>Settings → Calibrate shows five crosses. kiosk-ui fits a calibration matrix to your taps, then shows a check screen. <b>Keep</b> saves it; without Keep, the old calibration returns after 15 s. It is stored in <code>/data/app</code> and survives re-flashing the root filesystem.</p></div>
+    <div class="glass card"><h3>Touch calibration that cannot lock you out</h3><p>Settings → Calibrate shows five crosses. kiosk-ui fits a calibration matrix to your taps, then shows a check screen. <b>Keep</b> saves it; without Keep, the old calibration returns after 15 s. It is stored in <code>/data/app</code> and survives re-flashing the root filesystem. <a href="touch-calibration.html">How to calibrate a Raspberry Pi touchscreen</a>.</p></div>
     <div class="glass card"><h3>Tuned for a resistive panel</h3><p>A fingertip wobbles up to 13 px on this panel, so a tap may move 20 px and still count. The animated wallpaper is capped at 30 fps on the Pi 3B; with animation off the screen redraws once a second.</p></div>
   </div>
 </section>
@@ -135,9 +135,9 @@
     <p class="lead">Each release has one compressed image per board and the SDK for building apps. Raspberry Pi Imager flashes the image directly (“Use custom”).</p>
   </div>
   <div class="grid g3">
-    <div class="glass card"><h3>Raspberry Pi 3B</h3><p style="margin-bottom:14px">The tested board.</p><a class="btn primary" href="https://github.com/pierrejochem/pikiosk/releases/latest/download/pikiosk-v0.4.0-rpi3-sdcard.img.xz">rpi3 image</a></div>
-    <div class="glass card"><h3>Raspberry Pi 4</h3><p style="margin-bottom:14px">Built by CI, <span class="tag warn">not yet run on hardware</span></p><a class="btn" href="https://github.com/pierrejochem/pikiosk/releases/latest/download/pikiosk-v0.4.0-rpi4-sdcard.img.xz">rpi4 image</a></div>
-    <div class="glass card"><h3>Raspberry Pi 5</h3><p style="margin-bottom:14px">Built by CI, <span class="tag warn">not yet run on hardware</span></p><a class="btn" href="https://github.com/pierrejochem/pikiosk/releases/latest/download/pikiosk-v0.4.0-rpi5-sdcard.img.xz">rpi5 image</a></div>
+    <div class="glass card"><h3>Raspberry Pi 3B</h3><p style="margin-bottom:14px">The tested board.</p><a class="btn primary" href="https://github.com/pierrejochem/pikiosk/releases/download/v0.4.0/pikiosk-v0.4.0-rpi3-sdcard.img.xz">rpi3 image</a></div>
+    <div class="glass card"><h3>Raspberry Pi 4</h3><p style="margin-bottom:14px">Built by CI, <span class="tag warn">not yet run on hardware</span></p><a class="btn" href="https://github.com/pierrejochem/pikiosk/releases/download/v0.4.0/pikiosk-v0.4.0-rpi4-sdcard.img.xz">rpi4 image</a></div>
+    <div class="glass card"><h3>Raspberry Pi 5</h3><p style="margin-bottom:14px">Built by CI, <span class="tag warn">not yet run on hardware</span></p><a class="btn" href="https://github.com/pierrejochem/pikiosk/releases/download/v0.4.0/pikiosk-v0.4.0-rpi5-sdcard.img.xz">rpi5 image</a></div>
   </div>
   <p class="muted" style="margin-top:14px">All files, checksums and the app SDK are on the <a href="https://github.com/pierrejochem/pikiosk/releases/latest">latest release</a>. The Pi 4 and 5 need a micro-HDMI adapter cable for the Waveshare panel.</p>
 </section>
@@ -171,9 +171,9 @@ journalctl -u kiosk -f</pre></div></div>
     <p class="lead">Apps are <code>.kpkg</code> packages built on <code>kiosk-kit</code>, the crate kiosk-ui itself uses for display, touch and glass. One app owns the screen at a time. Hold the top-right corner for 3 seconds to leave an app, even a hung one.</p>
   </div>
   <div class="grid g2">
-    <figure class="glass shot"><img loading="lazy" src="img/kiosk-ui-catalog.png" width="800" height="480" alt="The Store catalog with category tabs and app cards"><figcaption>The catalog, with categories and a Check now button.</figcaption></figure>
-    <figure class="glass shot"><img loading="lazy" src="img/kiosk-ui-detail.png" width="800" height="480" alt="An app's detail page with install progress"><figcaption>An app’s detail page, with install progress.</figcaption></figure>
-    <figure class="glass shot"><img loading="lazy" src="img/weather.png" width="800" height="480" alt="The Weather app: current conditions, an hourly chart and an 8-day forecast"><figcaption><b>Weather</b>, the first app: live conditions, an hourly chart and eight days from Open-Meteo, no account needed.</figcaption></figure>
+    <figure class="glass shot"><img loading="lazy" src="img/kiosk-ui-catalog.webp" width="800" height="480" alt="The Store catalog with category tabs and app cards"><figcaption>The catalog, with categories and a Check now button.</figcaption></figure>
+    <figure class="glass shot"><img loading="lazy" src="img/kiosk-ui-detail.webp" width="800" height="480" alt="An app's detail page with install progress"><figcaption>An app’s detail page, with install progress.</figcaption></figure>
+    <figure class="glass shot"><img loading="lazy" src="img/weather.webp" width="800" height="480" alt="The Weather app: current conditions, an hourly chart and an 8-day forecast"><figcaption><b>Weather</b>, the first app: live conditions, an hourly chart and eight days from Open-Meteo, no account needed.</figcaption></figure>
   </div>
 
   <div class="grid g3" style="margin-top:16px">
@@ -189,7 +189,7 @@ journalctl -u kiosk -f</pre></div></div>
     <div class="glass"><b>3. 30 s gate</b><span>The first run must stay up for 30 seconds.</span></div><i>→</i>
     <div class="glass"><b>4. Roll back</b><span>On a crash the old version returns, the bad one is deleted and blocked, and a notice is shown.</span></div>
   </div>
-  <figure class="glass shot" style="margin-top:16px;max-width:560px"><img loading="lazy" src="img/kiosk-ui-rollback.png" width="800" height="480" alt="The rollback notice dialog"><figcaption>The notice after an automatic rollback.</figcaption></figure>
+  <figure class="glass shot" style="margin-top:16px;max-width:560px"><img loading="lazy" src="img/kiosk-ui-rollback.webp" width="800" height="480" alt="The rollback notice dialog"><figcaption>The notice after an automatic rollback.</figcaption></figure>
 
   <h3 style="margin:34px 0 14px">Turn the store on</h3>
   <p class="muted">Both ways are off by default: with an empty <code>STORE_URL</code> and no <code>STORE_PIN</code>, the Store tile is hidden and nobody can install anything.</p>
@@ -208,7 +208,7 @@ STORE_PIN=482913</pre></div>
       <tr><td><code>KIOSK_HOME_GESTURE</code></td><td><code>yes</code></td><td>The 3 s top-right hold that leaves an app.</td></tr>
     </table>
   </div>
-  <figure class="glass shot" style="margin-top:16px;max-width:560px"><img loading="lazy" src="img/kiosk-ui-pin.png" width="800" height="480" alt="The admin PIN keypad"><figcaption>The admin PIN keypad.</figcaption></figure>
+  <figure class="glass shot" style="margin-top:16px;max-width:560px"><img loading="lazy" src="img/kiosk-ui-pin.webp" width="800" height="480" alt="The admin PIN keypad"><figcaption>The admin PIN keypad.</figcaption></figure>
 
   <h3 style="margin:34px 0 14px">Publish your own app</h3>
   <p class="muted">An app is a Rust crate that implements <code>kiosk_kit::App</code> and calls <code>kiosk_kit::run</code>, plus a <code>manifest.toml</code> and a 128×128 PNG icon. Start from <code>apps/hello</code> in the <a href="https://github.com/pierrejochem/pikiosk-apps">pikiosk-apps</a> repository, which holds the publish workflow and the key ceremony. Each release attaches an SDK, so one binary runs on all three boards.</p>
@@ -316,6 +316,7 @@ tools/emulate.sh 1280x720   <span class="c"># the roomier layout</span></pre></d
   <div class="glass">
     <span>pikiosk · MIT license · Buildroot, the Linux kernel and the other packages keep their own licenses.</span>
     <nav>
+      <a href="touch-calibration.html">Touch calibration guide</a>
       <a href="https://github.com/pierrejochem/pikiosk">Source</a>
       <a href="https://github.com/pierrejochem/pikiosk/releases">Releases</a>
       <a href="https://github.com/pierrejochem/pikiosk/blob/master/CHANGELOG.md">Changelog</a>
@@ -331,36 +332,6 @@ tools/emulate.sh 1280x720   <span class="c"># the roomier layout</span></pre></d
   </div>
 </footer>
 
-<script>
-(function () {
-  var root = document.documentElement, KEY = "pikiosk-theme";
-  function apply(t) {
-    if (t === "aurora") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", t);
-    document.querySelectorAll(".themes button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.t === t)); });
-  }
-  try { var saved = localStorage.getItem(KEY); if (saved) apply(saved); } catch (e) {}
-  document.querySelectorAll(".themes button").forEach(function (b) {
-    b.addEventListener("click", function () {
-      apply(b.dataset.t);
-      try { localStorage.setItem(KEY, b.dataset.t); } catch (e) {}
-    });
-  });
-  document.querySelectorAll(".code-wrap").forEach(function (w) {
-    var pre = w.querySelector("pre"); if (!pre) return;
-    var btn = document.createElement("button");
-    btn.type = "button"; btn.className = "copy"; btn.textContent = "Copy";
-    btn.addEventListener("click", function () {
-      var text = pre.innerText;
-      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () {
-        btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1400);
-      }, function () {
-        var r = document.createRange(); r.selectNodeContents(pre);
-        var s = getSelection(); s.removeAllRanges(); s.addRange(r);
-      });
-    });
-    w.appendChild(btn);
-  });
-})();
-</script>
+<script src="site.js"></script>
 </body>
 </html>
