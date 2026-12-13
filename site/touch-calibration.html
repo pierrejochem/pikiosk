@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raspberry Pi touchscreen calibration with libinput</title>
+<meta name="description" content="Fix touches that land in the wrong place on a Raspberry Pi: set a libinput calibration matrix with a udev rule, with matrices for rotated and mirrored panels.">
+<link rel="canonical" href="https://pierrejochem.github.io/pikiosk/touch-calibration.html">
+<meta property="og:title" content="Raspberry Pi touchscreen calibration with libinput">
+<meta property="og:description" content="Set a libinput calibration matrix with a udev rule, for offset, rotated and mirrored touch panels.">
+<meta property="og:url" content="https://pierrejochem.github.io/pikiosk/touch-calibration.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://pierrejochem.github.io/pikiosk/img/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0f2c">
+<link rel="icon" type="image/svg+xml" href="media/mark.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="field" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<header class="wrap nav">
+  <div class="glass">
+    <a class="brand" href="./"><img src="media/mark.svg" alt="" width="26" height="26">pikiosk</a>
+    <a class="link" href="./#download">Download</a>
+    <a class="link" href="https://github.com/pierrejochem/pikiosk">GitHub</a>
+  </div>
+</header>
+
+<main class="doc">
+<div class="wrap">
+
+<section>
+  <h1>Raspberry Pi touchscreen calibration with libinput</h1>
+  <p class="lead">If taps land beside what you touch, give libinput a calibration matrix. This works for software that reads input through libinput, and needs no kernel rebuild.</p>
+</section>
+
+<section>
+  <h2>1. Find the touch controller</h2>
+  <p>List the input devices and note the event number of the touchscreen. Then read its USB vendor and product IDs.</p>
+  <div class="code-wrap"><pre>sudo apt install libinput-tools
+sudo libinput list-devices
+udevadm info -a /dev/input/event0 | grep -E 'idVendor|idProduct'</pre></div>
+  <p>Replace <code>event0</code> with your event number. These IDs exist for USB controllers. For an I²C or DSI panel, match on <code>ATTRS{name}</code> instead.</p>
+</section>
+
+<section>
+  <h2>2. Write a udev rule</h2>
+  <p>Create <code>/etc/udev/rules.d/99-touch-calibration.rules</code>. This is the rule for the Waveshare 5inch HDMI LCD (B):</p>
+  <div class="code-wrap"><pre>ACTION=="add|change", KERNEL=="event*", \
+  ATTRS{idVendor}=="0eef", ATTRS{idProduct}=="0005", \
+  ENV{LIBINPUT_CALIBRATION_MATRIX}="1.06128 -0.00729 -0.03766 -0.01953 1.10919 -0.08039"</pre></div>
+  <p>Use your own IDs and matrix. Reboot, then check that the property is set:</p>
+  <div class="code-wrap"><pre>udevadm info /dev/input/event0 | grep CALIBRATION</pre></div>
+</section>
+
+<section>
+  <h2>3. Choose the matrix</h2>
+  <p>The six numbers <code>a b c d e f</code> map a touch at <code>x, y</code> to the screen. All coordinates run from 0 to 1.</p>
+  <div class="code-wrap"><pre>screen_x = a*x + b*y + c
+screen_y = d*x + e*y + f</pre></div>
+  <div class="tbl glass" style="margin-top:16px">
+    <table>
+      <tr><th>Symptom</th><th>Matrix</th></tr>
+      <tr><td>No correction</td><td><code>1 0 0 0 1 0</code></td></tr>
+      <tr><td>Rotate 90° clockwise</td><td><code>0 -1 1 1 0 0</code></td></tr>
+      <tr><td>Rotate 180°</td><td><code>-1 0 1 0 -1 1</code></td></tr>
+      <tr><td>Rotate 90° counterclockwise</td><td><code>0 1 0 -1 0 1</code></td></tr>
+      <tr><td>Left and right swapped</td><td><code>-1 0 1 0 1 0</code></td></tr>
+      <tr><td>Top and bottom swapped</td><td><code>1 0 0 0 -1 1</code></td></tr>
+    </table>
+  </div>
+  <h3 style="margin:34px 0 14px">Offset or stretched touches</h3>
+  <p>Start from no correction. Tap one target near the left edge and one near the right edge. Divide all pixel positions by the screen width. With targets <code>T1, T2</code> and measured taps <code>M1, M2</code>:</p>
+  <div class="code-wrap"><pre>a = (T2 - T1) / (M2 - M1)
+c = T1 - a*M1</pre></div>
+  <p>Repeat with a top and a bottom target, divided by the screen height, to get <code>e</code> and <code>f</code>. Leave <code>b</code> and <code>d</code> at 0.</p>
+</section>
+
+<section>
+  <h2>Calibrate on the screen with pikiosk</h2>
+  <p><a href="./">pikiosk</a>, a read-only Raspberry Pi kiosk OS, does this on the touchscreen. Open Settings, choose Calibrate and tap five crosses. It fits the matrix to your taps and shows where touches now land. Without <b>Keep</b>, the old calibration returns after 15 s.</p>
+  <figure class="glass shot" style="max-width:560px"><img src="img/kiosk-ui-touch.webp" width="800" height="480" alt="pikiosk Settings, Touch section, with the Calibrate button"><figcaption>Settings › Touch.</figcaption></figure>
+  <p style="margin-top:24px"><a class="btn primary" href="./#download">Download pikiosk</a></p>
+</section>
+
+</div>
+</main>
+
+<footer class="wrap">
+  <div class="glass">
+    <span>pikiosk · MIT license</span>
+    <nav>
+      <a href="./">Home</a>
+      <a href="https://github.com/pierrejochem/pikiosk">Source</a>
+      <a href="https://github.com/pierrejochem/pikiosk/issues">Issues</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
